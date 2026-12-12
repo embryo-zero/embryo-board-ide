@@ -55,6 +55,8 @@ export class IDEUpdaterImpl implements IDEUpdater {
   }
 
   async checkForUpdates(initialCheck?: boolean): Promise<UpdateInfo | void> {
+    // Embryo Board IDE: new versions come from embryo-zero.com, never Arduino's own download server.
+    if (process.env.EMBRYO_ALLOW_UPSTREAM_UPDATES !== '1') return;
     if (initialCheck) {
       if (this.isAlreadyChecked) return Promise.resolve();
       this.isAlreadyChecked = true;
